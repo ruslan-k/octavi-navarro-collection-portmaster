@@ -1,0 +1,15 @@
+diff --git a/setup-rs/crates/androiddata/src/ggm.rs b/setup-rs/crates/androiddata/src/ggm.rs
+index 2b19f41..1740e60 100644
+--- a/setup-rs/crates/androiddata/src/ggm.rs
++++ b/setup-rs/crates/androiddata/src/ggm.rs
+@@ -346,7 +346,9 @@ pub fn edit(src: &Path, ctx: &mut Ctx) -> Result<(Vec<u8>, Vec<String>), Stop> {
+                     ));
+                 }
+             }
+-            "InputManager" if ctx.managed_names.contains("Rewired_Core.dll") => {
++            "InputManager"
++                if ctx.managed_names.contains("Rewired_Core.dll") || a.rewired_joysticks == 1 =>
++            {
+                 let mut t = sf.read_typetree(pid)?;
+                 let ax = t
+                     .get_mut("m_Axes")

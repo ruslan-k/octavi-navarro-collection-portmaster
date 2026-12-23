@@ -1,0 +1,41 @@
+{
+  "version": 4,
+  "name": "midnight-scenes-4-from-the-woods.zip",
+  "items": [
+    "Midnight Scenes 4 - From the Woods.sh",
+    "midnight-scenes-4-from-the-woods/"
+  ],
+  "items_opt": [],
+  "attr": {
+    "title": "Midnight Scenes: From the Woods",
+    "porter": [
+      "ruslan-k"
+    ],
+    "desc": "Episode 4 of Octavi Navarro's Midnight Scenes anthology: investigate eerie disappearances in the woods surrounding the town of Blackridge.",
+    "desc_md": null,
+    "inst": "Build with ./build.sh from your GOG/PC copy of Midnight Scenes: From the Woods and copy Midnight Scenes 4 - From the Woods.sh + midnight-scenes-4-from-the-woods/ to /roms/ports/.",
+    "inst_md": null,
+    "genres": [
+      "adventure"
+    ],
+    "image": null,
+    "rtr": false,
+    "exp": false,
+    "runtime": [],
+    "store": [
+      {
+        "name": "GOG",
+        "gameurl": "https://www.gog.com/en/game/midnight_scenes_from_the_woods"
+      }
+    ],
+    "availability": "full",
+    "reqs": [
+      "64bit",
+      "hires"
+    ],
+    "arch": [
+      "aarch64"
+    ],
+    "min_glibc": ""
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "version": 4,
+  "name": "midnight-scenes-5-a-safe-place.zip",
+  "items": [
+    "Midnight Scenes 5 - A Safe Place.sh",
+    "midnight-scenes-5-a-safe-place/"
+  ],
+  "items_opt": [],
+  "attr": {
+    "title": "Midnight Scenes: A Safe Place",
+    "porter": [
+      "ruslan-k"
+    ],
+    "desc": "Episode 5 of Octavi Navarro's Midnight Scenes anthology: a psychological horror story following Phil inside his secluded home.",
+    "desc_md": null,
+    "inst": "Build with ./build.sh from your GOG/PC copy of Midnight Scenes: A Safe Place and copy Midnight Scenes 5 - A Safe Place.sh + midnight-scenes-5-a-safe-place/ to /roms/ports/.",
+    "inst_md": null,
+    "genres": [
+      "adventure"
+    ],
+    "image": null,
+    "rtr": false,
+    "exp": false,
+    "runtime": [],
+    "store": [
+      {
+        "name": "GOG",
+        "gameurl": "https://www.gog.com/en/game/midnight_scenes_a_safe_place"
+      }
+    ],
+    "availability": "full",
+    "reqs": [
+      "64bit",
+      "hires"
+    ],
+    "arch": [
+      "aarch64"
+    ],
+    "min_glibc": ""
+  }
+}

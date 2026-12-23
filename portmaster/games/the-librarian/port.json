@@ -1,0 +1,41 @@
+{
+  "version": 4,
+  "name": "the-librarian.zip",
+  "items": [
+    "The Librarian.sh",
+    "the-librarian/"
+  ],
+  "items_opt": [],
+  "attr": {
+    "title": "The Librarian",
+    "porter": [
+      "ruslan-k"
+    ],
+    "desc": "A short atmospheric point-and-click adventure by Octavi Navarro following Liz as she investigates a mysterious disturbance in her beloved library.",
+    "desc_md": null,
+    "inst": "Build with ./build.sh from your GOG/PC copy of The Librarian and copy The Librarian.sh + the-librarian/ to /roms/ports/.",
+    "inst_md": null,
+    "genres": [
+      "adventure"
+    ],
+    "image": null,
+    "rtr": false,
+    "exp": false,
+    "runtime": [],
+    "store": [
+      {
+        "name": "GOG",
+        "gameurl": "https://www.gog.com/en/game/the_librarian"
+      }
+    ],
+    "availability": "full",
+    "reqs": [
+      "64bit",
+      "hires"
+    ],
+    "arch": [
+      "aarch64"
+    ],
+    "min_glibc": ""
+  }
+}

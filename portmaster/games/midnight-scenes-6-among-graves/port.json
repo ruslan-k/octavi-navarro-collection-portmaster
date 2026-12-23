@@ -1,0 +1,41 @@
+{
+  "version": 4,
+  "name": "midnight-scenes-6-among-graves.zip",
+  "items": [
+    "Midnight Scenes 6 - Among Graves.sh",
+    "midnight-scenes-6-among-graves/"
+  ],
+  "items_opt": [],
+  "attr": {
+    "title": "Midnight Scenes: Among Graves",
+    "porter": [
+      "ruslan-k"
+    ],
+    "desc": "Episode 6 of Octavi Navarro's Midnight Scenes anthology (early build): an eerie pixel-art horror adventure set among restless graves.",
+    "desc_md": null,
+    "inst": "Build with ./build.sh from your GOG/PC copy of Midnight Scenes: Among Graves and copy Midnight Scenes 6 - Among Graves.sh + midnight-scenes-6-among-graves/ to /roms/ports/.",
+    "inst_md": null,
+    "genres": [
+      "adventure"
+    ],
+    "image": null,
+    "rtr": false,
+    "exp": false,
+    "runtime": [],
+    "store": [
+      {
+        "name": "GOG",
+        "gameurl": "https://www.gog.com/en/game/midnight_scenes_among_graves"
+      }
+    ],
+    "availability": "full",
+    "reqs": [
+      "64bit",
+      "hires"
+    ],
+    "arch": [
+      "aarch64"
+    ],
+    "min_glibc": ""
+  }
+}

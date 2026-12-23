@@ -1,0 +1,41 @@
+{
+  "version": 4,
+  "name": "unwelcome.zip",
+  "items": [
+    "Uninvited (Unwelcome).sh",
+    "unwelcome/"
+  ],
+  "items_opt": [],
+  "attr": {
+    "title": "Uninvited (Unwelcome)",
+    "porter": [
+      "ruslan-k"
+    ],
+    "desc": "A pixelated 3D first-person horror adventure by Octavi Navarro where you explore a haunted house using twin-stick controls.",
+    "desc_md": null,
+    "inst": "Build with ./build.sh from your GOG/PC copy of Uninvited (Unwelcome) and copy Uninvited (Unwelcome).sh + unwelcome/ to /roms/ports/.",
+    "inst_md": null,
+    "genres": [
+      "adventure"
+    ],
+    "image": null,
+    "rtr": false,
+    "exp": false,
+    "runtime": [],
+    "store": [
+      {
+        "name": "GOG",
+        "gameurl": "https://www.gog.com/en/game/unwelcome"
+      }
+    ],
+    "availability": "full",
+    "reqs": [
+      "64bit",
+      "hires"
+    ],
+    "arch": [
+      "aarch64"
+    ],
+    "min_glibc": ""
+  }
+}

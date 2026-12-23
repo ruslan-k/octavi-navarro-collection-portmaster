@@ -1,0 +1,41 @@
+{
+  "version": 4,
+  "name": "midnight-scenes-1-the-highway.zip",
+  "items": [
+    "Midnight Scenes 1 - The Highway.sh",
+    "midnight-scenes-1-the-highway/"
+  ],
+  "items_opt": [],
+  "attr": {
+    "title": "Midnight Scenes: The Highway",
+    "porter": [
+      "ruslan-k"
+    ],
+    "desc": "Episode 1 of Octavi Navarro's Midnight Scenes anthology: a short atmospheric point-and-click horror story on a lonely highway.",
+    "desc_md": null,
+    "inst": "Build with ./build.sh from your GOG/PC copy of Midnight Scenes: The Highway and copy Midnight Scenes 1 - The Highway.sh + midnight-scenes-1-the-highway/ to /roms/ports/.",
+    "inst_md": null,
+    "genres": [
+      "adventure"
+    ],
+    "image": null,
+    "rtr": false,
+    "exp": false,
+    "runtime": [],
+    "store": [
+      {
+        "name": "GOG",
+        "gameurl": "https://www.gog.com/en/game/midnight_scenes_the_highway"
+      }
+    ],
+    "availability": "full",
+    "reqs": [
+      "64bit",
+      "hires"
+    ],
+    "arch": [
+      "aarch64"
+    ],
+    "min_glibc": ""
+  }
+}

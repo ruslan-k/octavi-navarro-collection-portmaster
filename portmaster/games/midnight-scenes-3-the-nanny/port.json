@@ -1,0 +1,41 @@
+{
+  "version": 4,
+  "name": "midnight-scenes-3-the-nanny.zip",
+  "items": [
+    "Midnight Scenes 3 - The Nanny.sh",
+    "midnight-scenes-3-the-nanny/"
+  ],
+  "items_opt": [],
+  "attr": {
+    "title": "Midnight Scenes: The Nanny",
+    "porter": [
+      "ruslan-k"
+    ],
+    "desc": "Episode 3 of Octavi Navarro's Midnight Scenes anthology: an atmospheric horror mystery centered around young Oliver and his new nanny.",
+    "desc_md": null,
+    "inst": "Build with ./build.sh from your GOG/PC copy of Midnight Scenes: The Nanny and copy Midnight Scenes 3 - The Nanny.sh + midnight-scenes-3-the-nanny/ to /roms/ports/.",
+    "inst_md": null,
+    "genres": [
+      "adventure"
+    ],
+    "image": null,
+    "rtr": false,
+    "exp": false,
+    "runtime": [],
+    "store": [
+      {
+        "name": "GOG",
+        "gameurl": "https://www.gog.com/en/game/midnight_scenes_the_nanny"
+      }
+    ],
+    "availability": "full",
+    "reqs": [
+      "64bit",
+      "hires"
+    ],
+    "arch": [
+      "aarch64"
+    ],
+    "min_glibc": ""
+  }
+}

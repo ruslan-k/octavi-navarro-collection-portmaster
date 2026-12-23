@@ -1,0 +1,37 @@
+diff --git a/setup-rs/crates/shaderx/src/dxbc.rs b/setup-rs/crates/shaderx/src/dxbc.rs
+index dedfb77..9190eeb 100644
+--- a/setup-rs/crates/shaderx/src/dxbc.rs
++++ b/setup-rs/crates/shaderx/src/dxbc.rs
+@@ -1021,6 +1021,7 @@ struct UvPatterns {
+     cast: Regex,
+     one: Regex,
+     flip: Regex,
++    flip_vec2: Regex,
+     operand: Regex,
+ }
+ 
+@@ -1038,6 +1039,9 @@ static UV: LazyLock<UvPatterns> = LazyLock::new(|| UvPatterns {
+     flip: full(&format!(
+         r"\(-({OPERAND})\)\s*\+\s*(?:1\.0|vec[234]\((?:1\.0,\s*)*1\.0\))"
+     )),
++    flip_vec2: full(&format!(
++        r"(?:({OPERAND})\s*\*\s*vec2\(1\.0,\s*-1\.0\)|vec2\(1\.0,\s*-1\.0\)\s*\*\s*({OPERAND}))\s*\+\s*vec2\(0\.0,\s*1\.0\)"
++    )),
+     operand: full(OPERAND),
+ });
+ 
+@@ -1126,6 +1130,14 @@ fn value(tags: &Tags, rhs: &str) -> Option<Vec<Option<String>>> {
+             }
+         }
+     }
++    if let Some(m) = u.flip_vec2.captures(r) {
++        let op = m.get(1).or_else(|| m.get(2)).unwrap().as_str();
++        if let Some(t) = operand_tags(tags, op) {
++            if t.len() == 2 && matches!(t[1].as_deref(), Some("tri.f") | Some("quad.f")) {
++                return Some(vec![Some(format!("flip:{op}")); 2]);
++            }
++        }
++    }
+     None
+ }
+ 

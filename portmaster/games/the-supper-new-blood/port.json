@@ -1,0 +1,41 @@
+{
+  "version": 4,
+  "name": "the-supper-new-blood.zip",
+  "items": [
+    "The Supper New Blood.sh",
+    "the-supper-new-blood/"
+  ],
+  "items_opt": [],
+  "attr": {
+    "title": "The Supper: New Blood",
+    "porter": [
+      "ruslan-k"
+    ],
+    "desc": "A dark, humorous pixel-art point-and-click adventure by Octavi Navarro set in a haunted coastal hotel and restaurant.",
+    "desc_md": null,
+    "inst": "Build with ./build.sh from your GOG/PC copy of The Supper: New Blood and copy The Supper New Blood.sh + the-supper-new-blood/ to /roms/ports/.",
+    "inst_md": null,
+    "genres": [
+      "adventure"
+    ],
+    "image": null,
+    "rtr": false,
+    "exp": false,
+    "runtime": [],
+    "store": [
+      {
+        "name": "GOG",
+        "gameurl": "https://www.gog.com/en/game/the_supper_new_blood"
+      }
+    ],
+    "availability": "full",
+    "reqs": [
+      "64bit",
+      "hires"
+    ],
+    "arch": [
+      "aarch64"
+    ],
+    "min_glibc": ""
+  }
+}

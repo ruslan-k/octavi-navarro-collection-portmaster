@@ -1,0 +1,41 @@
+{
+  "version": 4,
+  "name": "the-supper.zip",
+  "items": [
+    "The Supper.sh",
+    "the-supper/"
+  ],
+  "items_opt": [],
+  "attr": {
+    "title": "The Supper",
+    "porter": [
+      "ruslan-k"
+    ],
+    "desc": "A short point-and-click adventure by Octavi Navarro about Ms. Appleton, a tavern keeper following a mysterious Voice in her head.",
+    "desc_md": null,
+    "inst": "Build with ./build.sh from your GOG/PC copy of The Supper and copy The Supper.sh + the-supper/ to /roms/ports/.",
+    "inst_md": null,
+    "genres": [
+      "adventure"
+    ],
+    "image": null,
+    "rtr": false,
+    "exp": false,
+    "runtime": [],
+    "store": [
+      {
+        "name": "GOG",
+        "gameurl": "https://www.gog.com/en/game/the_supper"
+      }
+    ],
+    "availability": "full",
+    "reqs": [
+      "64bit",
+      "hires"
+    ],
+    "arch": [
+      "aarch64"
+    ],
+    "min_glibc": ""
+  }
+}

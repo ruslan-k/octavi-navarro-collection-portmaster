@@ -1,0 +1,13 @@
+work/
+out/
+.mono64/
+.mono64_par/
+prebuilt/
+vendor/
+tools/OctaviPatcher/bin/
+tools/OctaviPatcher/obj/
+*.apk
+*.obb
+*.zip
+*.log
+.DS_Store
