@@ -19,7 +19,7 @@ All 10 games are Unity Mono Adventure Creator projects targeting **16:9 displays
 | 7 | **Midnight Scenes 5: A Safe Place** | `midnight-scenes-5-a-safe-place` | `2023.1.19f1` | `960x540` | **60 FPS** | ~271 MiB | Point & Click + Touch |
 | 8 | **Midnight Scenes 6: Among Graves** *(v0.6)* | `midnight-scenes-6-among-graves` | `6000.3.8f1` | `1280x720` | **60 FPS** | ~313 MiB | Point & Click + Touch |
 | 9 | **The Librarian** | `the-librarian` | `2019.4.1f1` | `1280x720` | **60 FPS** | ~354 MiB | Point & Click + Touch |
-| 10 | **Uninvited (Unwelcome)** | `unwelcome` | `2021.2.0b16` | `960x540` | **55–57 FPS** | ~1045 MiB | 3D First-Person (Twin-Stick) + Touch |
+| 10 | **Uninvited (Unwelcome)** | `unwelcome` | `2021.2.0b16` | `960x540` | **53–60 FPS** *(60 FPS indoors)* | ~1055 MiB | 3D First-Person (Twin-Stick) + Touch |
 
 > Per-game `port.env` profiles use exact integer multiples of `320x180` (`640x360` = 2×, `960x540` = 3×, `1280x720` = 4×) to keep pixel art razor-sharp while eliminating Mali-G52 fill-rate bottlenecks on heavy URP / `RetroLookPro` CRT post-processing passes. You can override the resolution anytime via `UA_RENDER_SIZE`.
 
@@ -69,6 +69,7 @@ All 10 games are Unity Mono Adventure Creator projects targeting **16:9 displays
    - Disables `SteamManager` and `AchievementManager` Steamworks calls so offline launches never quit or throw exceptions.
    - No-ops desktop-only `Screen.SetResolution` / `Screen.resolutions[0]` scripts while keeping `Escape` pause handlers intact.
    - Guards `RendererLighting.SetPointLightShaderGlobals` denominators (`1/(1-innerRadius)`, `1/(outerAngle-innerAngle)`) against `+Infinity` so URP 2D 360° point lights render properly on ARM Mali GLES3 drivers (fixes black 2D lighting in *The Supper* and URP 2D titles).
+   - Applies `--urp-perf` to *Uninvited (Unwelcome)*: skips redundant occluded fullscreen Base cameras in `UniversalRenderPipeline.Render` (the game leaves both scene `Main Camera` and player `FirstPersonCamera` active, rendering every 3D room twice per frame), disables the 49-tap Bokeh `DepthOfField` pass, and switches URP `Bloom` to quarter-res / 3-mip bilinear `BloomLQ` — raising 3D indoor `01_MainHall` performance at `960x540` from ~24 FPS to locked 60 FPS with identical visuals.
    - Injects framerate-independent 360-degree right-stick camera look (`Joy1Axis3` / `Joy1Axis4`) into `AC.PlayerInput.InputGetFreeAim()` for *Uninvited (Unwelcome)*.
 4. Applies `asmpatch --only=inputsystem-android` to *Midnight Scenes 6: Among Graves*.
 5. Replaces Unity `2021.2+` Windows-only class libraries (`unityjit-win32`) with official Unix BCL assemblies via `pmu winbcl`.

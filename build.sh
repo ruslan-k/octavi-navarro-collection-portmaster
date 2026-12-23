@@ -319,8 +319,13 @@ build_game() {
     "$game_work/staged_data/Managed/Assembly-CSharp.dll"
 
   # Guard URP 2D Point Light denominators against +Infinity on ARM Mali GLES3 (2019.3 - 2021.3)
+  # and optionally apply 3D URP mobile GPU optimizations (--urp-perf)
   if [ -f "$data_dir/Managed/Unity.RenderPipelines.Universal.Runtime.dll" ]; then
-    "$DOTNET" "$PATCHER_DLL" --urp-light2d \
+    local urp_patcher_args=(--urp-light2d)
+    case ",$extra_flags," in
+      *,urp_perf,*) urp_patcher_args+=(--urp-perf) ;;
+    esac
+    "$DOTNET" "$PATCHER_DLL" "${urp_patcher_args[@]}" \
       "$data_dir/Managed/Unity.RenderPipelines.Universal.Runtime.dll" \
       "$game_work/staged_data/Managed/Unity.RenderPipelines.Universal.Runtime.dll.patched"
     if [ -f "$game_work/staged_data/Managed/Unity.RenderPipelines.Universal.Runtime.dll.patched" ]; then
@@ -426,7 +431,7 @@ build_game "midnight-scenes-4-from-the-woods"   "Midnight Scenes 4 - From the Wo
 build_game "midnight-scenes-5-a-safe-place"     "Midnight Scenes 5 - A Safe Place"    "2023.1.19f1" "Midnight Scenes A Safe Place_Data"     "setup_midnight_scenes_a_safe_place*.exe"       "com.octavinavarro.ms5asafeplace"     "pointandclick" ""
 build_game "midnight-scenes-6-among-graves"     "Midnight Scenes 6 - Among Graves"    "6000.3.8f1"  "Midnight Scenes Among Graves_Data"     "setup_midnight_scenes_among_graves*.exe"       "com.octavinavarro.ms6amonggraves"    "pointandclick" "inputsystem"
 build_game "the-librarian"                      "The Librarian"                       "2019.4.1f1"  "The Librarian_Data"                    "setup_the_librarian*.exe"                      "com.octavinavarro.thelibrarian"      "pointandclick" ""
-build_game "unwelcome"                          "Uninvited (Unwelcome)"               "2021.2.0b16" "Unwelcome_Data"                        "setup_unwelcome*.exe"                          "com.octavinavarro.unwelcome"         "fps"           "fps_rstick"
+build_game "unwelcome"                          "Uninvited (Unwelcome)"               "2021.2.0b16" "Unwelcome_Data"                        "setup_unwelcome*.exe"                          "com.octavinavarro.unwelcome"         "fps"           "fps_rstick,urp_perf"
 
 echo ""
 echo "================================================================="
