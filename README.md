@@ -34,7 +34,7 @@ All 10 games are Unity Mono Adventure Creator projects targeting **16:9 displays
 ### Point & Click Titles (9 Games)
 | Input | Action |
 |---|---|
-| Left Stick / D-Pad / Touchscreen | Move cursor / tap hotspots |
+| Left / Right Stick / D-Pad / Touch | Move cursor / tap & drag hotspots |
 | `A` or `R2` | Left Click (interact / walk / confirm) |
 | `B` or `L2` | Right Click (examine / cancel) |
 | `Start` | Escape (Pause menu) |
@@ -58,10 +58,11 @@ All 10 games are Unity Mono Adventure Creator projects targeting **16:9 displays
 
 ## What `./build.sh` Does
 
-1. Applies four small upstream fixes to `portmaster-unity` (`patches/`):
+1. Applies five small upstream fixes to `portmaster-unity` (`patches/`):
    - `pmu-d3d11-2021-2-beta.patch`: supports Unity `2021.2.0b16`'s hybrid inline-parameter D3D11 shader blobs and indexes vertex/pixel matching in `O(|V|+|P|)` so *The Nanny* and *Uninvited* convert in seconds.
    - `pmu-dxbc-vec2-uv-flip.patch`: extends `dxbc::gl_uv_origin` to undo vectorized `vec2(1.0, -1.0) + vec2(0.0, 1.0)` D3D11 UV flips in `RetroLookPro` (`EdgeNoiseEffect_RLPRO`, `VHSEffect_RLPRO`), fixing upside-down frames in *Midnight Scenes 3–5*.
    - `pmu-ggm-joy1-axes.patch`: allows `--rewired-joysticks 1` to register `Joy1Axis1`–`Joy1Axis28` in `InputManager` for non-Rewired games (*Uninvited*).
+   - `pmu-host-touch-mouse-fix.patch`: routes touchscreen input through `SOURCE_MOUSE` while mouse pointer mode (`UA_POINTER=1`) is active (plus registers 0-arg `MotionEvent.getTouchMajor()F`/`getTouchMinor()F` for Unity 6000.0+), preventing Unity's `Input.simulateMouseWithTouches` from overriding `Input.mousePosition` and freezing stick/D-pad cursor movement after touchscreen contacts (especially in *The Supper: New Blood*).
    - `mono64-thread-exit.patch`: applies `portmaster-unity`'s Boehm GC `GC_thread_exit_proc` double-unregister guard to `unity-2021.2-mbe`, preventing background pathfinding thread exit crashes in *Uninvited*.
 2. Translates Direct3D 11 shaders to OpenGL ES 3.00 (`pmhlslcc`) and compresses textures to Mali ASTC (`pmu convert`).
 3. Runs [`OctaviPatcher`](tools/OctaviPatcher/Program.cs) on `Assembly-CSharp.dll` and (when present) `Unity.RenderPipelines.Universal.Runtime.dll`:
@@ -90,7 +91,7 @@ cd octavi-navarro-collection-portmaster
 
 # Download & extract the open-source ARM64 runtime from GitHub Releases into prebuilt/arm64/
 mkdir -p prebuilt/arm64
-unzip Octavi-Navarro-Collection-ARM64-Runtime-v0.1.0.zip -d prebuilt/arm64
+unzip Octavi-Navarro-Collection-ARM64-Runtime-v0.1.1.zip -d prebuilt/arm64
 
 # Build all available titles in your collection directory:
 ./build.sh --collection "/path/to/Octavi Navarro"

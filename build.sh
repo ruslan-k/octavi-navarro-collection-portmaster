@@ -70,6 +70,7 @@ fi
 PMU_PATCH="$ROOT/patches/pmu-d3d11-2021-2-beta.patch"
 PMU_UV_PATCH="$ROOT/patches/pmu-dxbc-vec2-uv-flip.patch"
 PMU_JOY_PATCH="$ROOT/patches/pmu-ggm-joy1-axes.patch"
+PMU_TOUCH_PATCH="$ROOT/patches/pmu-host-touch-mouse-fix.patch"
 MONO_EXIT_PATCH="$ROOT/patches/mono64-thread-exit.patch"
 PMU_BIN="$PMUNITY_DIR/setup-rs/target/release/pmu"
 if [ -f "$PMU_PATCH" ] && ! grep -q "p_by_key" "$PMUNITY_DIR/setup-rs/crates/convert/src/steps/d3d11.rs" 2>/dev/null; then
@@ -86,6 +87,11 @@ if [ -f "$PMU_JOY_PATCH" ] && ! grep -q "a.rewired_joysticks == 1" "$PMUNITY_DIR
   echo "==> Patching portmaster-unity android-data to allow --rewired-joysticks 1 for non-Rewired games..."
   (cd "$PMUNITY_DIR" && git apply "$PMU_JOY_PATCH")
   rm -f "$PMU_BIN"
+fi
+if [ -f "$PMU_TOUCH_PATCH" ] && ! grep -q "pointer_touch" "$PMUNITY_DIR/runtime/host/pointer.c" 2>/dev/null; then
+  echo "==> Patching portmaster-unity ua_host to route touch through mouse pointer mode..."
+  (cd "$PMUNITY_DIR" && git apply "$PMU_TOUCH_PATCH")
+  rm -f "$PMUNITY_DIR/runtime/host/out/arm64/ua_host"
 fi
 if [ -f "$MONO_EXIT_PATCH" ] && [ ! -f "$PMUNITY_DIR/tools/mono64/patches/thread-exit-2021.2.patch" ]; then
   echo "==> Installing bdwgc thread-exit patch for unity-2021.2-mbe..."
