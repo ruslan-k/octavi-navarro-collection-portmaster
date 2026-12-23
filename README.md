@@ -92,7 +92,7 @@ cd octavi-navarro-collection-portmaster
 
 # Download & extract the open-source ARM64 runtime from GitHub Releases into prebuilt/arm64/
 mkdir -p prebuilt/arm64
-unzip Octavi-Navarro-Collection-ARM64-Runtime-v0.1.1.zip -d prebuilt/arm64
+unzip Octavi-Navarro-Collection-ARM64-Runtime-v0.1.2.zip -d prebuilt/arm64
 
 # Build all available titles in your collection directory:
 ./build.sh --collection "/path/to/Octavi Navarro"
